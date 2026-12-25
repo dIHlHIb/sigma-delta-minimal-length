@@ -59,6 +59,17 @@ print(improves_norm(h))
 
 The test accepts a dictionary from positive integer lags to nonzero integers or `fractions.Fraction` weights. It tests improvement over that filter's threshold. It does not calculate its maximum peak. To rebuild the PDF, run `pdflatex paper.tex` twice with Latin Modern and AMS fonts installed.
 
+## Partial Lean proof
+
+Lean proves that three filters of this note are safe at their stated peaks: the five taps at delay 79, the eight taps at delay
+40,000 and the seven taps at delay 40,002. It covers all times and all inputs, but the statements are about integer samples of
+the signals at every scale. The step from real signals to these samples is a short argument outside Lean. Lean also proves the
+exact moment conditions of the three filters. It does **not** prove that fewer taps or shorter delays fail, so no minimum is
+proved. The family for every delay of 79 or more, the asymptotic results and Proposition 3 are not covered either.
+
+Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. It takes a few seconds. See
+[STATUS.md](STATUS.md) for the statement comparison.
+
 ## Limits and review
 
 There is no matching eight-tap lower bound at the finite example. The exact five-tap optimum remains open in general. The asymptotic constants fix the order and the cutoff in Corollary 2 leaves a shrinking interval undecided. The results give no unrestricted-tap optimum. Exceeding the error cap need not imply divergence.
