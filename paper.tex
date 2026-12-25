@@ -1,0 +1,800 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\pdfinfo{/Title (One extra tap in one-bit sigma-delta feedback) /Author (dIHlHIb)}
+\setlength{\textwidth}{6.45in}
+\setlength{\textheight}{9.05in}
+\setlength{\oddsidemargin}{.025in}
+\setlength{\topmargin}{-.61in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\topic}[1]{\newpage\section{#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries One extra tap in one-bit sigma--delta feedback\par}
+\smallskip
+{\large Minimum last delay without overload from rest\par}
+\medskip dIHlHIb
+\end{center}
+\begin{abstract}
+A classical norm test for order $r$ feedback can always be optimized
+with $r$ taps. Starting from zero, certain sign patterns needed to
+attain that norm are unreachable. We compute the resulting advantage of
+$r+1$ taps through the inverse square of the delay. Its coefficient
+is positive exactly when $r\equiv7\pmod {12}$. At order seven the
+extra tap saves one or two delays near full scale. At order four
+we give a smaller, cubic gain at every delay from 79 on.
+The inputs are arbitrary bounded samples and the error cap is one.
+\end{abstract}
+
+\section{Prior work and the optimization problem}
+G\"unt\"urk \cite{G} developed sparse schemes for exponential accuracy.
+Deift, G\"unt\"urk and Krahmer \cite[eqs.~(25)--(35)]{DGK} give the
+recursion, sufficient norm test, minimal support size, weights and
+kernel norm. They attribute the weights and a quadratic support
+diameter bound under norm feasibility to \cite{G}. Their Theorem~4.1
+minimizes a product of real nodes. We minimize the largest integer lag
+subject to a trajectory condition. In particular, the product
+in \cite[eq.~(34)]{DGK} is $\prod n_i/r!$, while our cost is $\max n_i$. Related work treats norm-constrained
+band design \cite{YN}, selected pole configurations \cite{TMR}, and
+bounded states for sufficiently oversampled bandlimited inputs
+\cite[Thm.~2.6]{JKL}.
+
+Set $v_n=0$ for $n<0$. For $n\ge0$ take $|x_n|\le A=1-e$, $0<e<1$.
+For real coefficients $h_j$ use either fixed sign at zero and put
+\[
+ w_n=\sum_{j=1}^L h_jv_{n-j},\qquad q_n=\sgn(x_n+w_n),\qquad
+ v_n=x_n+w_n-q_n .
+\]
+A filter is safe at $A$ if every such input keeps $|v_n|\le1$,
+equivalently $|x_n+w_n|\le2$, at every time. A tap is a nonzero
+$h_j$. Order at least $r=d+1\ge2$ means divisibility of
+$1-\sum h_jz^j$ by $(1-z)^r$, or by falling factorials
+\begin{equation}
+ \sum h_jP(j)=P(0)\qquad (\deg P\le d).                         \label{mom}
+\end{equation}
+The polynomial with roots at the occupied lags excludes fewer than
+$r$ taps. On $r$ nodes $n_i$ interpolation gives the unique weights
+$h_{n_i}=\prod_{k\ne i}n_k/(n_k-n_i)$, alternating from positive.
+
+Write $H=\sum|h_j|$. By induction $H\le 2-A$ suffices. It is necessary
+if the initial errors can be any point of the unit cube, by sign
+alignment. For $L\ge r$, linear programming duality
+\cite[Thms.~9, 15]{DS} gives
+\begin{equation}
+ M_L:=\min_{\eqref{mom}} H
+ =\max\{P(0):\deg P\le d,\ |P(j)|\le1,\ j=1,\ldots,L\}.        \label{dual}
+\end{equation}
+Indeed split each coefficient into two nonnegative variables.
+A basic optimum has at most $r$ positive variables, so $r$ taps
+attain the benchmark $A_L=2-M_L$ whenever it is positive.
+
+\topic{Peak gains and integer delays}
+Let $A_L^{[m]}$ be the supremum of safe peaks with at most $m$ taps
+through lag $L$. Write $D_m(A)$ for the least feasible last lag.
+Set $N=L-1$, $B=2d^2$, $C=(2d^2+1)/3$. Every asymptotic statement
+fixes $r$, and all competitors satisfy \eqref{mom}.
+
+\head{Theorem 1.}
+For all sufficiently large $L$, $A_L^{[r]}=A_L$. Put
+$G_L=A_L^{[r+1]}-A_L$. At orders two and three $G_L=0$ eventually.
+At order four $G_L=\Theta(N^{-3})$. In fact for $L=4a+k$,
+$a\ge20$, $k\in\{-1,0,1,2\}$, the peak $A_L+1/(4a^3)$ is safe
+with five taps through $L$ and requires exactly $L+1$ with four.
+
+For all orders $G_L=O(N^{-3})$ unless $d\equiv6\pmod {12}$.
+In that exceptional class
+\begin{align}
+ G_L&=K_L/N^2+O(N^{-3}),                                      \label{gain}\\
+ K_L&=\max_{0\le p\le8}\min\{2p(p+4),\,2(8-p)(C+R_L)\},\qquad
+ R_L=\tfrac83\ind{4\mid L}+24\ind{15\mid d}.                   \label{K}
+\end{align}
+The two functions of $p$ cross exactly once, at the maximizer.
+Equivalently, with $D=C+R_L$ the maximizing split is
+\[
+ p_*=\tfrac12\left(\sqrt{(4+D)^2+32D}-(4+D)\right).
+\]
+
+\head{Corollary 2.}
+Sufficiently near $A=1$, the saving $D_r(A)-D_{r+1}(A)$ is
+zero at orders two and three, one or two at order seven and at
+most one at any other order. Both allowed values occur arbitrarily
+near one at order four and at each order in \eqref{gain}.
+
+\head{Proof of the corollary.}
+Write $T_d(\cos t)=\cos(dt)$ and
+$\alpha_i=\sin^2(i\pi/(2d))$, $0\le i\le d$. Then
+\begin{equation}
+ M_L=T_d(1+2/N)+O(N^{-3})
+ =1+B/N+\frac{2d^2(d^2-1)}{3N^2}+O(N^{-3}).                  \label{step}
+\end{equation}
+The lower bound uses $P(j)=T_d(1-2(j-1)/N)$ in \eqref{dual}.
+Use the nodes $1+N\alpha_i$, fixing both endpoints and rounding
+the interiors by bounded amounts. Each interior polynomial value
+loses $O(N^{-2})$ by stationarity, with weight $O(N^{-1})$ by
+interpolation. This proves the upper bound. Taylor expansion uses
+$T'_d(1)=d^2$ and $T''_d(1)=d^2(d^2-1)/3$. Thus
+$A_{L+1}-A_L=B/N^2+O(N^{-3})$.
+
+At $d=6$, taking $p=11/2$ and bounding on either side of $p=6$
+gives $72<209/2\le K_L\le120<144$. At $d\ge18$ in \eqref{gain},
+$0<K_L\le192<B$. For all other $d$ set $K_L=0$. Let
+$A_m<A\le A_{m+1}$ and $\theta=(A-A_m)/(A_{m+1}-A_m)$.
+Here $m\to\infty$ as $A\uparrow1$, and fixed delay budgets cannot
+approach one by \eqref{steer} below and $M_L>1$. Theorem~1 and
+attainment of the benchmark give $D_r(A)=m+1$.
+
+For $s=1,2,3$ compare $A$ with $A_{m+1-s}^{[r+1]}$.
+In units of this step the latter lies at
+\[
+ K_{m+1-s}/B-(s-1)+O(1/m).
+\]
+Strictly below the threshold at least $s$ samples are saved, strictly
+above it fewer are saved. This gives the alternatives without assuming
+attainment of the supremum. At order four use the finite window
+for a saving and mid-step peaks for no saving. At order seven the
+cutoff for a second sample lies strictly inside the step, uniformly
+away from both ends. For the higher exceptional orders the same
+holds for the first sample. \fin
+
+\topic{Reaching a test configuration from rest}
+Safety implies $|w_n|\le1+e$ at every reachable history by a matching
+next input. In necessary tests we allow both bits at ties at any
+slightly smaller peak. Indeed, on a finite path replace $x_n$ by
+$(1-\eta)x_n+\eta q_n$. By induction the new errors are $(1-\eta)v_n$
+and every chosen sign is strict. For small $\eta>0$ a strict overload
+persists. Thus to exclude a peak above a proposed bound we can always
+work at an intermediate peak still above the bound.
+
+Given feedback $w$, a desired $v\in[-1,1]$ is realizable with
+ties precisely when $e\le|v-w|\le2-e$, by taking $q$ with the sign
+of $w-v$ and $x=v-w+q$ (then $q(v+q)\ge0$). For $e<1/2$ every closed subinterval of
+$[-1,1]$ of length $2e$ meets this set. The middle hole is open
+and each excluded end has length at most $2e$ since $|w|\le1+e$.
+Thus one can keep an error small ($|v|\le e$), or approach either
+endpoint within $2e$. Both endpoints are available when $|w|\le A$.
+Aim at the tap signs in time order and test the resulting feedback.
+Writing $h_j^-=\max(0,-h_j)$ gives
+\begin{equation}
+ (1-2e)H\le1+e,\qquad m:=\sum h_j^-=(H-1)/2\le3e/[2(1-2e)].   \label{steer}
+\end{equation}
+
+\head{Excluding $r$-tap competitors.}
+Let $e<.24$, first site $t$, first weight $c$. Interpolation and
+testing at time $t$ after one initial endpoint give $1<c\le1+e$.
+Every later site $j$ exceeds $2t$ since
+$j/(j-t)\le c<2$. For the absolute
+tail mass $S$ we claim
+\begin{equation}
+ S\le e/(1-2e),\qquad H\le1+e+2e^2/(1-2e).                   \label{prefix}
+\end{equation}
+Induct on tail prefixes ending at lag $J$. Test at time $J$ from rest,
+aligning tail errors within $2e$ and keeping unused ones small.
+The target at time $J-t$ sees feedback bounded by $ce+S_{\rm prev}$,
+since $2t$ is absent and the tap at $J$ sees zero past there.
+This is below $.76$ since $(1+e)e+e/(1-2e)<.76$. An exact first
+endpoint gives $c+(1-2e)S_{\rm prefix}\le1+e$, proving both bounds.
+
+Let $P$ of degree at most $d$ be bounded by one on the integer grid
+$[t,L]$, with changes over distance $t$ at most $.28$.
+Suppose any two taps at distance $t$ have opposite signs.
+Mark taps with $\sgn(h_j)P(j)>.52$. An occupied predecessor at
+$j+t$ scores below $.28-.52=-.24$ and is unmarked. Give every
+such predecessor a small error, or use zero past if needed.
+Each marked target can now take its signed endpoint by \eqref{prefix}.
+All other unreserved targets can score at least $1-2e>.52$.
+At time $L$ the feedback dominates $\sum h_jP(j)=P(0)$.
+Thus $P(0)\le1+e$.
+
+For $t=1$ the signs qualify. The maximizing polynomial in
+\eqref{dual} has continuous norm at most $(1-d^2/N)^{-1}$ for
+$N>d^2$, by Markov's inequality and the nearest integer.
+Hence its derivative is $O(N^{-1})$. For $t\ge2$, testing on
+$[t,L]$ gives $H\ge T_d(1+2t/(L-t))\ge1+2B/N$ by convexity.
+For $A>A_L$ this contradicts \eqref{prefix} for large $L$ by
+\eqref{step}. This proves eventual equality for $r$ taps.
+
+\head{Why the extra tap changes the test.}
+An $r$-tap interpolant alternates in sign, so adjacent targets
+cannot both score highly against a slowly varying polynomial.
+Two adjacent coefficients of the same sign can evade this argument.
+To attain both endpoints, the more recent comparison may need yet
+another extreme feedback value. The next construction arranges for
+two of the resulting requirements to disagree at a single lag.
+
+\topic{A five-tap window at every delay from 79}
+For $d=3$, $L\ge79$ let $t_*$ be nearest $N/2$ among integers of
+the parity of $N$, with either tie choice. Put $z=N+2-2x$,
+$D=N^2-Nt_*+t_*^2$. Then
+\[
+ P(x)=\frac{z^3-Dz}{Nt_*(N-t_*)},\qquad M_L=P(0).
+\]
+The numerator of $P+1$ factors as $(z+N)(z-t_*)(z-N+t_*)$.
+There is no grid point strictly between the interior roots, and
+oddness in $z$ gives the other bound. Interpolate at $z=N,t_*,-t_*,-N$
+to attain equality. Since $|t_*-N/2|\le1$,
+\[
+ M_L-1\le\frac{(9/2)N^2+12N+8}{N(N^2/4-1)}<\min(.24,21/N),
+ \qquad |P'|\le\frac{18N}{N^2-4}<.28\quad (1\le x\le L).
+\]
+This excludes first lag one above $A_L$ by Section~3. With first lag $t\ge2$,
+two tail taps at distance $t$ must be consecutive in the support.
+Otherwise sites $t,b,j,b+t$ give second weight of magnitude at
+least $tj/((b-t)(j-b))>1$, impossible by \eqref{prefix}.
+Use $T_3(1-2(x-t)/\max(70t,L-t))$ in the preceding test.
+Its change over $t$ is at most $18/70$, and at zero it gives
+at least $1+\min(18/70,36/L)>M_L$.
+
+\head{Construction.}
+For $L=4a+k$ as in Theorem~1 set $b=a+\ind{k=2}$,
+$f=3b+\ind{k=1}$. Mix the interpolants on $(1,b,f,L)$ and
+$(1,b+1,f,L)$ with shares $3/5,2/5$. Write the resulting taps as
+$(c,-p,-s,u,-v)$ with positive magnitudes. Set $t_0=p$ if $f=3b$
+and $t_0=s$ otherwise. A safe peak is
+\begin{equation}
+ A'=2-H+\delta,\quad
+ \delta=\min\left\{\frac{2s(c-1)}{c(1+1/p)+s},
+             \frac{2}{(1+1/p+1/p^2)/t_0+1/u}\right\}.          \label{cert}
+\end{equation}
+At a first overload $n$, $E_n(\sigma)<\delta$ for
+$E_j(\tau)=H-\tau w_j$ and $\sigma=\sgn w_n$. Each $E$ is a sum of
+nonnegative weighted deficits. If $E=E_j(\tau)<(1+1/p)\delta$,
+then $(-\tau)v_{j-b-1}\ge1-E/s>0$ by $1<c<2$ and \eqref{cert}.
+Thus the time exists and $(-\tau)w_{j-b}\ge2c-H-cE/s>A'$.
+The bit is $-\tau$. Since $(-\tau)v_{j-b}\ge1-E/p$, the recursion
+gives $E_{j-b}(-\tau)\le\delta+E/p$. Two steps give
+$E_{n-2b}(\sigma)<(1+1/p+1/p^2)\delta$.
+Since $f-2b=b$ or $b+1$, the original and translated targets force
+\[
+ 1-\delta/u<\sigma v_{n-f}<-1+(1+1/p+1/p^2)\delta/t_0 ,
+\]
+impossible by \eqref{cert}.
+
+\head{Finite certificate.}
+For each candidate $\delta_i$ in \eqref{cert}, exact expansion gives
+\begin{equation}
+ 1/(4a^3)<g_i:=M_L-H+\delta_i<M_L-M_{L+1}.                    \label{window}
+\end{equation}
+Use Cramer's rule on the four raw moments. Clear the mixture by
+five times the product of the two determinants. After clearing
+positive denominators, both differences in \eqref{window} have
+nonnegative coefficients in $a-20$ and positive constant terms.
+The degrees are $(42,40)$ for $i=1$ and $(53,51)$ for $i=2$ in
+all four cases. This finite computation in \texttt{check.py} is part
+of the proof. At $L=79$, $A_L=188/247$ and $A'=18086351316/23750444315$.
+
+\topic{Localization of every improving family}
+Consider any sequence of safe filters through $L\to\infty$ with
+at most $d+2$ taps and $A>A_L$. Use intermediate peaks as in
+Section~3. By \eqref{step} and \eqref{steer},
+\[
+ e=O(N^{-1}),\qquad m=O(N^{-1}),\qquad
+ \sum j|h_j|=2\sum jh_j^-\le2Lm=O(1).
+\]
+Pass to a subsequence with fixed support size and signs and with
+all $j/N$ converging. Call a tap remote if its limiting location
+$x$ is positive. Its $Nh_j$ is bounded by the first absolute moment
+divided by $j/N$. Pass to limits of these scaled weights and combine
+them at each remote location into a single signed mass $\lambda_x$.
+The other taps have total mass tending to one. Their negative first
+moment in magnitude is at most $m\cdot o(N)=o(1)$, so their signed
+first moment has a subsequential limit $\kappa\ge1$.
+
+\head{A boundary estimate.}
+We claim
+\begin{equation}
+ \sum_x\lambda_x x=-\kappa,\quad
+ \sum_x\lambda_x x^i=0\ (2\le i\le d),\qquad
+ 2\sum_x\lambda_x^-\le\liminf Ne\le B.                          \label{loc}
+\end{equation}
+Divide the degree $i$ moment by $N^{i-1}$ and use the absolute
+first moment bound for the identities. To prove the inequality
+take $T=\lfloor\sqrt N\rfloor$ and shift the start from rest to
+time $1-L$. Prepare errors through time zero within $2e$ of $-1$
+in every window $[1-j,T-j]$ of a remote tap whose \emph{combined}
+mass is negative. Aim within $2e$ of $+1$ elsewhere. Different
+limiting locations have disjoint windows eventually.
+
+At times $1\le t\le T$ choose $a_t=1-v_t$ equal to zero if
+$|w_t|\le A$, to $1+e-w_t$ if $w_t>A$, and to $-A-w_t$ if
+$w_t<-A$. Both outer cases use $x_t=A$. The bit is $+1$ for
+$w_t>A$ and $-1$ for $w_t<-A$. Writing $a_s=1-v_s$ at earlier times too, we have
+\[
+ 0\le a_t\le2e,\qquad a_t\le1+e-w_t=e+\sum_j h_j a_{t-j}.
+\]
+Sum over $t$. Each positive-time deficit on the right has total
+coefficient at most $1+m$, hence
+\[
+ -T^{-1}\sum_{t=1}^T\sum_{j\ge t} h_j a_{t-j}\le e+2em .
+\]
+Nonremote negative taps help the left side. Nonremote positive taps
+cost at most $2e\sum j|h_j|/T=o(1/N)$. Each remote tap enters all
+$T$ times with deficit within $2e$ of zero or two as prescribed,
+costing $O(N^{-2})$ overall. Multiplication by $N$ gives \eqref{loc}.
+
+\head{Equality forces the nodes.}
+Apply \eqref{loc} to $T_d(1-2x)-1$. Its weighted sum is
+$\kappa B\le2\sum\lambda_x^-\le B$. Thus $\kappa=1$, $Ne\to B$
+and nonzero groups are at extrema $\alpha_i$ with sign $(-1)^i$.
+Their weights represent minus differentiation at zero for polynomials
+vanishing there. On $0,\alpha_1,\ldots,\alpha_d$ the cardinal
+derivatives at zero are $-C$ and $-(-1)^iQ_i$, where
+\[
+ Q_i=2/\alpha_i\ (1\le i<d),\qquad Q_d=1,\qquad
+ \sum_{i=1}^d(-1)^iQ_i=-C,\qquad C+\sum_{i=1}^d Q_i=B .
+\]
+Indeed use $W=x(1-x)T'_d(1-2x)$ in the cardinal polynomials.
+$W'$ is $d^2$ at zero, $(-1)^i d^2/2$ at interiors and
+$(-1)^d d^2$ at one, and $W''(0)/(2W'(0))=-C$. Apply the formula
+to $1$ and $T_d(1-2x)$ for the sums. Every remote extremum is needed.
+The nonremote positive mass and its first moment both tend to one,
+so $h_1\to1$. At most one site remains available.
+
+\topic{Where can the additional tap go?}
+Write errors by lag before the final test, $V_j=v_{n-j}$, with
+$W_j=w_{n-j}$. We prepare them in decreasing lag order.
+Since $h_1\to1$ and the absolute tail is $o(1)$, targets at mutually
+nonconsecutive lags can all take their signed endpoints by keeping
+unused errors small. This would attain $H\ge M_L>2-A$.
+Consequently there is one adjacent pair, at the front or in one
+remote group. All other occupied sites are separated from that group
+and each other by distances of order $N$.
+
+\head{Opposite signs.}
+The maximizer $P$ in \eqref{dual}, in the variable $x=(j-1)/N$,
+converges with derivatives to $T_d(1-2x)$. Indeed Section~3 gives
+compactness in fixed degree. Since $P(1)\le1$ and
+$P(0)=1+B/N+O(N^{-2})$, any scaled limit has derivative at zero
+at most $-B$. The cardinal formula bounds its magnitude by $B$,
+with equality here requiring the alternating values at every node.
+Thus a remote pair of opposite signs has one member with signed
+polynomial value tending to $-1$. Give that member a small error,
+all others their endpoints. This dominates $P(0)$ in feedback,
+a contradiction regardless of the weight involved. The same
+argument applies to $h_2<0$.
+
+\head{A positive tap at two.}
+Suppose $h_2=w>0$, so $w=o(1)$. First let $d\ge2$ and fix
+$2C<K<B$. Give all remote sites $j$ their signed endpoints.
+At the preceding lag $j+1$ aim at the opposite sign with magnitude
+in $[1-J/N-2e,1-J/N]$ for a sufficiently large fixed $J$. Section~3
+permits this. Lag $j+2$ is small and
+$h_1=1-w+C/N+o(1/N)$. Thus $|W_j|\le A$, since the contribution of
+lag $j+2$ is at most $we$ and the remote tail has mass
+$(B-C+o(1))/N$. Other free errors are small.
+
+Lag 2 sees $o(1)$ feedback and can take $V_2=1-K/N$.
+By the chosen predecessor signs,
+\[
+ W_1=h_1(1-K/N)+wV_3+\sum_{j>2}h_j V_{j+1}
+ =1-w+(2C-B-K)/N+o(1/N).
+\]
+As $Ne\to B$ and $K>2C$, this is positive and below $A$.
+Hence $V_1=1$ is possible.
+The final loss $wK/N$ is strictly smaller than the dual slack
+$w(1-P(2))\ge w(B+o(1))/N$, again a contradiction.
+
+\head{Order two requires a different reset.}
+When $d=1$ the sites are $1,2,l$ with weights
+$c=1+t-(1-t)w,w,-t(1+w)$ for $t=1/(l-1)$.
+Here $A>A_L=1-2/N\ge1-2t$. Starting at lag $2l$, prescribe
+\[
+ V_{2l}=1,\quad V_{l+1}=1-2t,\quad V_l=-1,\quad
+ V_2=1-2t,\quad V_1=1 .
+\]
+All other errors are small. The interior prescriptions see $o(1)$
+feedback and are feasible by taking bit $-1$ and input $-2t-W_j$
+at each such lag $j$. At lag $l$,
+\[
+ 0<W_l\le c(1-2t)+we-t(1+w)
+ =1-2t-2t^2+w[e-(1-t)(1-2t)-t]\le1-2t
+\]
+for large $l$. At lag one, $V_2=V_{l+1}=1-2t$, so
+$W_1=(c-t(1+w))(1-2t)+wV_3=(1-w)(1-2t)+wV_3$.
+This convex combination lies in $[-A,A]$ for large $l$.
+Both endpoints are therefore feasible. The final feedback is
+$c+w(1-2t)+t(1+w)=1+2t$, too large. This calculation uses no
+lower bound on $w$.
+
+\topic{Two comparator branches at a split site}
+The remaining pair $b,b+1$ has sign $\sigma=(-1)^i$ at one remote
+extremum $\alpha_i$. Write $p=N|h_b|$, $s=N|h_{b+1}|$ and $c=h_1$.
+Thus $p+s=Q_i+o(1)$, $N(c-1)=C+o(1)$ and $N(H-1)=B+o(1)$.
+For $I=\{j>1:h_jh_{b+j}\ne0\}$, padding with zeros, set
+\[
+ F=\sum_{\substack{j\in I\\ \sgn h_{b+j}=-\sigma\sgn h_j}} N|h_j|,
+ \qquad
+ R=\sum_{\substack{j\in I\\ \sgn h_{b+j}=\sigma\sgn h_j}} N|h_j|.
+\]
+These are opposing and aligned overlaps, using actual weights and
+exact coincidences. For $\Delta=H-2+A>0$ we claim
+\begin{equation}
+ \Delta\le N^{-2}\min\{2pF,\,2s(N(c-1)+R)\}+O(N^{-3}).          \label{two}
+\end{equation}
+
+\head{Two tests.}
+Start at lag $2L$. Give all original targets except the pair
+their signed endpoints. Aim at $\sigma\sgn h_j$ at lag $b+j$ for
+each remote $j$, keeping the original endpoint in any collision.
+At free shifted sites use magnitudes in $[1-J/N-2e,1-J/N]$.
+This inward margin allows every subsequent exact endpoint with a
+shifted predecessor since $c=1+O(1/N)$ and $H-c=O(1/N)$.
+Choose $J$ large and keep other free errors small. Lag $b+2$
+is free, so $W_{b+1}=O(1/N)$.
+
+First take $V_{b+1}=\sigma$ and $x_{n-b}=\sigma A$.
+Then $\sigma W_b=H-2F/N+O(N^{-2})$ is positive, giving
+$1-\sigma V_b=2F/N-\Delta+O(N^{-2})$.
+The final feedback must be at most $H-\Delta$, so the loss
+$(p/N)(1-\sigma V_b)$ is at least $\Delta$.
+
+Next reverse only the free shifted aims and take
+$\sigma V_{b+1}=1-\rho$, where
+$c\rho=2(c-1)+2R/N+J'/N^2$.
+This is attainable since $W_{b+1}=O(1/N)$. Now
+\[
+ \sigma W_b=2c-H+2R/N-c\rho+O(N^{-2})
+           =2-H-J'/N^2+O(N^{-2}).
+\]
+The error term comes from the free shifted sites and is independent
+of $J'$. For sufficiently large fixed $J'$ this feedback lies in $[0,A]$.
+Set $V_b=\sigma$ exactly. The final loss $(s/N)\rho$ is at least
+$\Delta$. Together the tests prove \eqref{two}, even if one scaled
+weight tends to zero.
+
+\head{Matching safety bound.}
+For the construction assume all remote magnitudes are bounded
+below by a fixed multiple of $1/N$. At $A=2-H+\Delta$ with
+$0<\Delta=O(N^{-2})$, reflect a first overload to have positive
+feedback. Then $H-W_0<\Delta$, so each remote target exists
+with deficit $O(N^{-1})$. If $q_{n-b}=\sigma$, opposing overlaps
+give $\sigma W_b\le H-2F/N+O(N^{-2})$ and hence
+\[
+ 1-\sigma V_b\ge2F/N-\Delta-O(N^{-2}).
+\]
+If $q_{n-b}=-\sigma$, aligned overlaps give
+\[
+ A\ge\sigma W_b\ge 2c-H+2R/N-c(1-\sigma V_{b+1})-O(N^{-2}).
+\]
+In the second case $c(1-\sigma V_{b+1})\ge
+2(c-1)+2R/N-\Delta-O(N^{-2})$. Multiply the first deficit by
+$p/N$ or the second by $s/N$, using $1/c=1+O(N^{-1})$.
+Thus some fixed $D$ gives the necessary condition for overload
+\[
+ \Delta> N^{-2}\min\{2pF,2s(N(c-1)+R)\}-D/N^3 .
+\]
+Both cases include ties.
+
+\topic{Which orders have opposing overlaps?}
+A persistent coincidence requires $\alpha_i+\alpha_j=\alpha_k$,
+now using node indices. If $k=d$ then $i+j=d$ and the signs
+align. Otherwise the angles $\pi i/d,\pi j/d,\pi(d-k)/d$ have
+cosines summing to one. Up to permutation the only triples of
+angles divided by $\pi$ are
+\[
+ (1/3,1/3,1/2),\qquad (1/3,1/5,3/5).
+\]
+Indeed average over all conjugates in the field of $2d$-th roots
+of unity. For a root of order $m$ its conjugates run equally often
+over the primitive $m$-th roots. Their mean real part is
+$\mu(m)/\varphi(m)$ by M\"obius inversion. Here $m>2$.
+By the totient product the only orders with $\varphi(m)\le4$
+are $3,4,6,5,8,10,12$. The largest mean is $1/2$ only at 6,
+the next positive value $1/4$ only at 10. Two halves force the
+remaining cosine to be zero. Otherwise one half and two quarters
+are necessary, and the two order-ten angles must be distinct. Their cosines are
+$(1+\sqrt5)/4$ and $(1-\sqrt5)/4$.
+
+The second triple has $i+j-k=2d/15$ even. The first has
+$i+j-k=d/6$, odd precisely for $d\equiv6\pmod {12}$.
+In the other classes $F=0$ eventually, so \eqref{two} gives
+the cubic upper bound. Along any potentially violating sequence
+we can fix the collision pattern by extraction, since there are
+only finitely many site indices.
+
+\head{Optimizing in the exceptional class.}
+At a split with $i=d/2$, $Q_i=4$ and $F\le8+o(1)$, giving
+$N^2\Delta\le64+o(1)$. Only $i=d/3$ remains, with $Q_i=8$.
+Denote the single sites near $1/2,3/4,1$ in scaled coordinates
+by $y,z,l$. The possible opposing contributions are
+\[
+\begin{array}{c|ccc}
+ &2b=y&2b+1=y& b+y=z\\ \hline
+ \text{term in }F&p&s&4+o(1).
+\end{array}
+\]
+The first two conditions are exclusive. The endpoint alignment
+$b+z=l$ gives $8/3+o(1)$ in $R$. The only other aligned terms,
+available when $15\mid d$, contribute at most $24+o(1)$ together,
+since $2/\alpha_{d/5}+2/\alpha_{3d/5}=24$ by the fifth-angle values.
+
+For the following comparisons omit $o(1)$ and use $s=8-p$.
+If $2b+1=y$, the first branch is bounded by $2p(12-p)\le72$.
+Without either equality for $y$ it is at most 64.
+With $2b=y$ alone it is at most 128, beaten for $d\ge18$
+by $p=7$ in \eqref{K}, which gives 154. At $d=6$ this last case
+gives at most 98 for $p\le7$ and at most
+$2(73/3+8/3)=54$ otherwise. Both are below $209/2$.
+
+Thus the largest bound uses $y=2b$ and $z=3b$. Then endpoint
+alignment requires $l=4b$. If $l<L$, the scaled peak gain is
+\[
+ N^2(A-A_L)=N^2\Delta-N^2(H-M_L)
+ \le N^2\Delta-N^2(M_{L-1}-M_L).
+\]
+The cost is at least $B+o(1)$. Even allowing endpoint alignment,
+$120-72<209/2$ at $d=6$ and $192<B$ at $d\ge18$. For $l=L$
+the endpoint term requires $4\mid L$, yielding exactly the upper
+bound $K_L+o(1)$ from \eqref{K}.
+
+\topic{Uniform error and an order-seven example}
+\head{Upper remainder.}
+Fix the order. To disprove a uniform $O(N^{-3})$ upper remainder
+one would need a sequence with $N^3(A-A_L-K_L/N^2)$ unbounded
+above and tending to infinity after extraction. Intermediate peaks
+can be taken with loss below $N^{-4}$. Extract the subsequences
+in Sections~5--8, also fixing $L$ modulo four. The strict gaps
+already exclude every case except a split at $d/3$ with $l=L$,
+$y=2b$ and $z=3b$.
+
+Let $u$ be the largest distance of any remote $(j-1)/N$ from
+its limiting extremum. The filter is a convex mixture of the two
+interpolants deleting one or the other member of the split.
+Indeed \eqref{mom} leaves an affine line by Vandermonde rank.
+Each split coordinate has the prescribed sign in the interpolant
+where it is present. This puts the solution between the two points.
+In each interpolant, $c=\prod_{j>1}(1-1/j)^{-1}$ over its remote
+sites, and each remote weight has one factor $1/(1-j)$.
+The other ratios are smooth on separated scaled nodes. Thus the
+errors in $N(c-1)$, $p+s$ and the scaled single weights are
+$O(u+1/N)$ uniformly in the mixture. Substitution in \eqref{two},
+clipping $p$ to $[0,8]$ if needed, gives
+$N^2\Delta\le K_L+O(u+1/N)$.
+
+On the other hand $H-M_L\ge c_0 u^2/N-O(N^{-3})$ for some
+$c_0>0$. Test with the continuous polynomial in \eqref{step}.
+Each group has mass at least a fixed multiple of $1/N$, and each
+extremum has at least quadratic loss locally. In the split group
+both displacements are at least $(u-1/N)_+$ if that group realizes
+the maximum. Subtracting this penalty bounds $N^3(A-A_L-K_L/N^2)$ above by
+$D(1+Nu)-c_0(Nu)^2$ for some $D$. This is bounded, a contradiction.
+
+\head{Attainment.}
+Take $b=\lfloor L/4\rfloor$, $y=2b$, $z=3b$, $l=L$.
+Round the other extrema as in \eqref{step}. If $15\mid d$, set
+the sites for $2d/5,4d/5$ to be $b$ plus those for $d/5,3d/5$,
+respectively. The angle identities show these displacements are
+bounded, so the sites are distinct and ordered eventually.
+Mix the interpolants using $b$ and $b+1$ with shares $p_*/8$
+and $1-p_*/8$ for the maximizer $p_*$ in \eqref{K}.
+Then $H=M_L+O(N^{-3})$, $p=p_*+O(N^{-1})$,
+$F=p_*+4+O(N^{-1})$ and $R=R_L+O(N^{-1})$. The scaled remote magnitudes stay bounded
+away from zero over the four residues. Section~7 therefore
+guarantees safety for $\Delta=K_L/N^2-J/N^3$ with a sufficiently
+large fixed $J$, proving the lower remainder.
+
+\head{Finite separation.}
+For $d=6$, $L=40000$, $b=10000$ mix in shares $11/16,5/16$ on
+$(1,2680,b\ \text{or}\ b+1,2b,3b,37321,L)$.
+Take
+\[
+ A=2-T_6(1+2/L)+10/L^2
+ =\frac{1996398962387994599879999}{2000000000000000000000000}.
+\]
+Put $(c,p,s,-u,v)$ equal to the
+\emph{unscaled} taps at $1,b,b+1,2b,3b$. Exact arithmetic gives
+$0<\Delta<\min(p,s,u,v)$ and
+\[
+ c(1-\Delta/s)-(H-c)>A,\qquad
+ A+H-p(2-\Delta/u)-u(2-\Delta/v)-1<1-\Delta/p .
+\]
+The first forces a positive bit at $b$ in a first positive overload.
+The second bounds $V_b$ below its required value using the opposing
+targets $2b,3b$. Seven taps through $L+1$ fail by Section~3 with
+$T_6(1-2(x-1)/L)$ for first lag one, and \eqref{prefix} with
+$H\ge1+144/L$ otherwise. Interpolation on
+$(1,2681,10001,20002,30002,37322,40002)$ passes the norm test.
+Thus the seven-tap minimum is 40002. Eight taps suffice at 40000,
+without a matching lower bound for eight.
+
+\topic{A finite test for a given filter}
+Suppose only that $\sum h_j=1$, $c=h_1>1$ and $H<1.24$.
+Start a list of positive lags with the signs of the taps.
+When $j,j+1$ are listed, require agreement of their signs, say
+$\tau$, and list $j+i$ with sign $\tau\sgn h_i$ for every tap $i$.
+Disagreement or two different signs at one position is a conflict.
+
+\head{Proposition 3.}
+Some peak strictly above $2-H$ is safe for this filter if and only
+if a conflict occurs. If $a,a+1$ is an original pair, it suffices
+to run the rules modulo $2a$. Without a pair there is no conflict.
+
+\head{Proof.}
+Suppose no larger peak is safe. Take first overloads at peaks
+decreasing to $2-H$, reflecting each to have positive final
+feedback. Pass to a coordinatewise limit of the preceding errors
+indexed by lag, with zeros for the missing past. All original targets
+must be signed endpoints. If lag $j+1$ has limiting error $\tau=\pm1$,
+then the limiting feedback at lag $j$ in direction $\tau$ is at least
+$2c-H>2-H$. The comparator stays strictly on that side. A limiting
+endpoint at $j$ must therefore be $\tau$ as well, and the signed
+comparator input must tend to two. This requires saturation of
+the feedback at $j$ and forces the translated targets. By induction
+every derived sign holds in the same limit, excluding conflict.
+
+Conversely suppose the closure is consistent. Every trigger $j$
+translates the entire signed closure into itself, multiplying
+signs by the sign at $j$. This holds on the seeds by the rule,
+then on every derivation by translating its premises.
+Three consecutive listed positions would give two consecutive
+translation distances. Their nonnegative combinations contain
+all sufficiently large integers, so the list would contain a
+whole tail. Its adjacent signs must agree, contradicting translation
+of two opposite seeds by a common large distance. Opposite seeds
+exist because $c>1$ and $\sum h_j=1$.
+
+Twice a trigger preserves every sign under translation. Reduction
+modulo $2a$ therefore gives a consistent closed cyclic list, since
+representatives can be advanced by whole periods to realize any
+equality or adjacency. Conversely a closed consistent cyclic list
+containing the seeds certifies consistency on all positive lags.
+
+Suppose safety holds at some $A>2-H$. Use a slightly smaller such
+peak with relaxed ties. Prepare the list through lag $mL$ from
+rest in decreasing lag order. Keep unlisted errors small.
+Singletons and older pair members can take exact endpoints since
+$ce+H-c<A$. At the newer member $j$ take input $\tau A$.
+The exact predecessor forces bit $\tau$. Since $H+A>2$,
+\[
+ 1-\tau V_j\le
+ \sum_{i>1:\,h_i\ne0}|h_i|(1-\tau\sgn(h_i)V_{j+i}) .
+\]
+These are deficits at listed positions and the weights sum to
+$H-c<1$. An incomplete pair at the boundary may be charged two.
+Iterating at least $m-1$ levels or reaching exact endpoints bounds
+each original deficit by $2(H-c)^{m-1}$. Feedback tends to $H>2-A$, which is impossible. \fin
+
+\head{Application at orders two and three.}
+Only a same-sign remote pair remains. If it splits the last
+extremum, translate the seeds by $kb$ for integers $k\ge0$,
+multiplying signs by $\sigma^k$. The pair at $b,b+1$ repeats,
+with its older member coinciding with the translated lag one.
+Any other remote singleton stays separated. These translates form a
+consistent closed list, settling order two and this case of order three.
+
+\topic{A uniform estimate for a vanishing tap}
+At order three the remaining sites are $1,b,b+1,l$ with signs
+$+,-,-,+$ and $l/b\to2$. The translated list from Section~10
+still works unless $l-2b\in\{-1,0,1,2\}$, the only offsets near
+the pair at $2b,2b+1$ giving coincidence or adjacency.
+At offsets $0,1$ the signs match the pair. For $-1,2$ take
+$m=b,b+1$ respectively, so $l=2m-1,2m$. Let $w$ be the magnitude
+at the \emph{other} middle site. With $\eta=\ind{2\mid l}$ the
+quadratic
+\[
+ P(j)=2\frac{(2j-l-1)^2-\eta}{(l-1)^2-\eta}-1
+\]
+is bounded by one on the grid and alternates at $1,m,l$.
+Thus $P(0)=M_l$, and the other middle site costs at least
+$8w/l^2$ in $H-M_l$ by substitution.
+
+Prepare blocks centred at $\lfloor kl/2\rfloor$, $1\le k\le J$,
+with half-width $\min(k+2,10)$ and sign $(-1)^k$. They are disjoint
+for large $l$. Use small errors elsewhere except $V_1=1$.
+The oldest member of each block can take its endpoint. At other
+members take the block sign times $A$ as input. For largest
+signed deficit $E_k$ within block $k$ we claim
+\begin{equation}
+ E_k\le (D/l)\max(E_{k+1},E_{k+2})+Dw\ind{k\ge8},              \label{block}
+\end{equation}
+for an absolute $D$ with missing blocks charged two.
+Indeed at each step the feedback has the block sign. Starting
+at an exact endpoint the new deficit is at most $c$ times the
+previous one plus the weighted tail deficits, since $H+A>2$.
+Even bounding those deficits by two gives $O(1/l)$ over at most
+20 steps, as $c=1+O(1/l)$ and $H-c=O(1/l)$. This justifies
+the sign inductively.
+
+The shifts can be checked directly. For
+$a_k=\lfloor kl/2\rfloor$ we have $a_k+l=a_{k+2}$ and
+$a_k+m-a_{k+1}\in\{0,1\}$. Thus both shifts fit since the oldest
+(rightmost) site is excluded. For the other tap the
+offset is one or two to the right for odd $l$, one to the left
+for even $l$. It fits while the widths grow and costs at most
+$2w$ per step thereafter. These shifts have the required signs.
+Summing within the block gives \eqref{block}.
+
+For the fixed filter put $q=D/l<1$. Boundary influence at fixed
+$k$ is at most $2q^{\lfloor(J-k)/2\rfloor}$, with other terms
+bounded by $Dw/(1-q)$. Take $J\to\infty$. For $k=1,2$ the first
+three iterations are free of the additive term. Hence the limiting
+upper deficits are $O(w/l^3)$ there. All three remote targets are in these two blocks and $V_1=1$.
+Hence the final feedback loss has limsup $O(w/l^4)$, contradicting $H-M_L\ge H-M_l\ge8w/l^2$ even
+for arbitrarily small $w>0$. This finishes Theorem~1. \fin
+
+\section{Limits and review}
+The unit cap concerns every input from rest. A first overload need
+not imply divergence. The results leave open exact five-tap optima,
+unrestricted tap budgets, and explicit onset bounds for the general
+asymptotic laws. They give no performance guarantee for reconstruction.
+The full 2003 paper could not be obtained. Attribution of its diameter
+bound and weights relies on \cite{DGK}. Priority remains provisional.
+
+Proofs, programs and text were produced with heavy use of AI systems.
+An independent AI review re-derived the proofs and checked the finite
+calculations with separate code. A second AI review re-derived and tested
+the order-two reset and corrected the input sign in Section~5.
+No human expert or journal has reviewed this work.
+
+\topic{Exact checks}
+Run \texttt{python3 -B check.py} in the accompanying directory.
+Here are details of the polynomial comparison on page~4.
+Let $W$ be the common mixture denominator, and write
+$C',P,S,U,T$ for $W$ times $c,p,s,u,t_0$ in \eqref{cert}.
+The program represents $\delta_i$ as $n_i/(WD_i)$ with
+\[
+\begin{array}{c|cc}
+ i & n_i & D_i\\ \hline
+ 1 & 2SP(C'-W) & C'(P+W)+SP\\
+ 2 & 2P^2TU & (P^2+PW+W^2)U+P^2T .
+\end{array}
+\]
+Write $M_L=M/V$ and $M_{L+1}=M'/V'$ using determinants on
+alternating supports. Put $Z_i=(WH)D_i-n_i$. The checked
+positive polynomials are
+\[
+ 4a^3(MWD_i-VZ_i)-VWD_i,\qquad V'Z_i-M'WD_i .
+\]
+The same arithmetic verifies the signs of the weights and
+denominators and $1<c<2$. The leading coefficients give the
+following limits of $a^3g_i$ in \eqref{window}.
+\[
+\begin{array}{c|rrrr}
+ k&-1&0&1&2\\ \hline
+ i=1&76/25&107/50&31/25&47/50\\
+ i=2&432/125&639/250&63/125&339/250
+\end{array}
+\]
+A separate calculation by Neville interpolation checks the
+finite example of Section~9 and the filters for $79\le L\le130$.
+Other finite tests include the order-two resets, the block offsets,
+signed supports through lag eight, and all overlap identities for
+$d\le36$. For the latter, sum the square of the proposed real
+identity over the conjugates. Its trace vanishes exactly when
+the identity holds. These finite tests do not establish the
+asymptotic results.
+
+\begin{thebibliography}{9}\small
+\bibitem{G} C.~S. G\"unt\"urk. One-bit sigma-delta quantization with
+exponential accuracy. \emph{Comm. Pure Appl. Math.} 56 (2003),
+1608--1630. DOI 10.1002/cpa.3044.
+\bibitem{DGK} P. Deift, C.~S. G\"unt\"urk and F. Krahmer.
+An optimal family of exponentially accurate one-bit sigma-delta
+quantization schemes. \emph{Comm. Pure Appl. Math.} 64 (2011), 883--919.
+Numbering and author order as in arXiv:1001.5079.
+\bibitem{YN} M. Yagyu and A. Nishihara. Design of high-order
+noise-shaping FIR filters for overload-free stable single- and
+multi-bit data converters. \emph{IEICE Trans. Fundamentals}
+E87-A (2004), 3327 ff.
+\bibitem{TMR} G. Tsenov, V. Mladenov and J.~D. Reiss.
+A comparison of theoretical, simulated, and experimental results
+concerning the stability of sigma delta modulators.
+AES Convention Paper 7439 (2008).
+\bibitem{JKL} R. Joy, F. Krahmer and A. Lupoli.
+On trajectory-based stability analysis for 1-bit sigma-delta
+quantization and its application to the second-order case.
+arXiv:2605.17127 (2026).
+\bibitem{DS} O. Davydov and R. Schaback. Minimal numerical
+differentiation formulas. \emph{Numer. Math.} 140 (2018).
+arXiv:1611.05001.
+\end{thebibliography}
+\end{document}

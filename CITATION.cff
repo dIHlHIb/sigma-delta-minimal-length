@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript if you use these results or programs."
+title: "Exact checks for one extra tap in one-bit sigma–delta feedback"
+type: software
+authors:
+  - name: "dIHlHIb"
+version: "1.0"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "One extra tap in one-bit sigma–delta feedback. Minimum last delay without overload from rest"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
+  license: CC-BY-4.0
+  notes: "Manuscript. Text licensed under CC BY 4.0."
