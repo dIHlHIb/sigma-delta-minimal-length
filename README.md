@@ -61,19 +61,17 @@ The test accepts a dictionary from positive integer lags to nonzero integers or 
 
 ## Partial Lean proof
 
-Lean proves that three filters of this note are safe at their stated peaks: the five taps at delay 79, the eight taps at delay
-40,000 and the seven taps at delay 40,002. It covers all times and all inputs, but the statements are about integer samples of
-the signals at every scale. The step from real signals to these samples is a short argument outside Lean. Lean also proves the
-exact moment conditions of the three filters. It does **not** prove that fewer taps or shorter delays fail, so no minimum is
-proved. The family for every delay of 79 or more, the asymptotic results and Proposition 3 are not covered either.
+Lean proves safety for all real inputs at the three stated peaks for delays 79, 40,000 and 40,002. For every integer delay L ≥ 79 it also proves that the paper's five-tap filter is safe at the constructed peak A′, that its moments of degree one to three vanish, and that A′ lies strictly between 2 − M_L + 1/(4a³) and 2 − M_(L+1). Here M_L stands for the paper's explicit formula. Four taps through delay L are proved safe at 2 − M_L, and four taps through L+1 at A′. Lean also proves that every list of rational taps at lags 1 to L with these moments has absolute sum at least M_L. The proofs cover all times and permit either sign at a tie. A′ is not claimed to be the largest safe five-tap peak. [Lean notes](lean/README.md) explain the real model and worked examples.
 
-Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. It takes a few seconds. See
+The exclusion of shorter delays and fewer taps is still outside Lean. No minimum is formally proved. The asymptotic results and Proposition 3 also remain outside Lean. The two independent reviews of the proofs described below concerned the original work.
+
+Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. See
 [STATUS.md](STATUS.md) for the statement comparison.
 
 ## Limits and review
 
 There is no matching eight-tap lower bound at the finite example. The exact five-tap optimum remains open in general. The asymptotic constants fix the order and the cutoff in Corollary 2 leaves a shrinking interval undecided. The results give no unrestricted-tap optimum. Exceeding the error cap need not imply divergence.
 
-Proofs, programs and text were produced with heavy use of AI systems. An independent AI review re-derived the proofs and checked the finite calculations with separate code. A second AI review re-derived and tested the order-two reset and corrected the input sign in Section 5. No human expert or journal has reviewed this work.
+Proofs, programs and text were produced with heavy use of AI systems. An independent AI review re-derived the proofs and checked the finite calculations with separate code. A second AI review re-derived and tested the order-two reset and corrected the input sign in Section 5. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed this work.
 
 Code is under MIT. The paper and explanatory text are under CC BY 4.0. See [LICENSE](LICENSE).

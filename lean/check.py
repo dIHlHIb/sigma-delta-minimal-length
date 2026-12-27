@@ -10,7 +10,7 @@ lean = os.environ.get("LEAN", "lean")
 env = dict(os.environ, LEAN_PATH=".", LEAN_NUM_THREADS="1")
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 native = set([])
-ban = (r"\b(sorry|sorryAx|admit|axiom|unsafe|implemented_by|extern|opaque|"
+ban = (r"\b(sorry|sorryAx|admit|axiom|native_decide|unsafe|implemented_by|extern|opaque|"
        r"notation|infix[lr]?|postfix|prefix|syntax|macro|macro_rules|elab|"
        r"elab_rules|run_tac|run_cmd|ofReduceBool|ofReduceNat)\b")
 
@@ -20,6 +20,7 @@ def check(work):
     if "version 4.19.0," not in version:
         raise SystemExit("Use Lean 4.19.0")
     print(version.strip(), flush=True)
+    (work / "lean-toolchain").write_text((root.parent / "lean-toolchain").read_text())
     files = {p.stem: p.read_text() for p in sorted(root.glob("*.lean"))}
     done, seen, reports = set(), set(), []
 
