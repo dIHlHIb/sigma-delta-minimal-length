@@ -71,3 +71,8 @@
 'Sigma.Cut.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sigma.smaller' depends on axioms: [propext, Quot.sound]
 'Sigma.Design.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma.Order.moment_to_order' depends on axioms: [propext, Quot.sound]
+'Sigma.Order.minimum_taps' depends on axioms: [propext, Quot.sound]
+'Sigma.Order.examples' depends on axioms: [propext, Quot.sound]
+'Sigma.Order.family' depends on axioms: [propext, Quot.sound]
+'Sigma.Dual.norm_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]

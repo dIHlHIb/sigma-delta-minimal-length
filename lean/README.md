@@ -18,6 +18,10 @@ Run `sh check.sh` from the parent directory with Lean 4.19.0 on PATH or set LEAN
 * Window selects the smaller increment by cross multiplication. Its Interval uses M/B for the displayed cubic evaluated at zero. Delays proves the moments directly on the feedback and packages the safety and interval results in `Design.everyDelay`. The example `delay79` checks both fractions. Witness gives an exact run at every constructed peak.
 * Benchmark and FourSafe check the four-tap interpolation weights, norm, moments and safety at 2−M/B, also for the successor delay. Cubic factors the dual polynomial on the grid, proves the norm lower bound for arbitrary rational tap lists with the four moments, and checks the equality example at delay 79. Peaks compares bounds with independent rational denominators and gives the two endpoint safety results.
 
+* Taylor represents a polynomial by the pairing of its coefficients with a function on exponents. Differentiation replaces the test function f(j) by j f(j−1). Root tests the values at one of all formal derivatives below the requested order. The proof expands mixed powers to pass the moment conditions to the derivative. TaylorChecks applies it to the actual feedback functions and to the hypotheses of Design.Order for the family. The rational minimum tap count follows separately by eliminating one node at a time, multiplying the weights by the difference from that node.
+
+* TaylorDual proves `Sigma.Dual.norm_exclusion` for every rational tap list through 40,001 with the seven moments. It represents the degree-six Chebyshev test as twice the square of a cubic minus one, clearing denominators. The bound on the grid follows by factoring the cubic's two endpoint differences into a nonnegative factor times a square. Reproduction at zero forces a norm too large for the classical sufficient condition. The proof gives no implication from that norm to an actual overload.
+
 The four-tap exclusion and the optimization and asymptotic results listed in [STATUS](../STATUS.md) remain paper arguments.
 
 Author dIHlHIb. AI systems contributed to these proofs and text. No human expert or journal has reviewed the work.

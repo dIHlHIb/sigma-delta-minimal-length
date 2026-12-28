@@ -5,9 +5,9 @@
 | Five taps through delay 79 are safe at peak 18086351316/23750444315 | **PROVED** by `Sigma.Five.real79` in [Signals](lean/Signals.lean) using `Sigma.Five.safeAt79` in [Five](lean/Five.lean) at every scale |
 | Eight taps through delay 40,000 are safe at peak 1996398962387994599879999/2000000000000000000000000 | **PROVED** by `Sigma.Eight.real40000` in [Signals](lean/Signals.lean) using `Sigma.Eight.safeAt40000` in [Eight](lean/Eight.lean) |
 | Seven taps through delay 40,002 are safe at that peak | **PROVED** by `Sigma.Seven.real40002` in [Signals](lean/Signals.lean) using `Sigma.Seven.safeAt40002` in [Seven](lean/Seven.lean) |
-| These filters have order at least four, seven and seven | **PROVED in part** by the three theorems `order` and `sameTaps`: the coefficients sum to one and the moments of degree 1 to 3, respectively 1 to 6, vanish. That this means a multiple zero at 1 is not in Lean |
+| These filters have order at least four, seven and seven | **PROVED** by `Sigma.Order.examples` using the formal derivatives at one. Theorems `order` and `sameTaps` give the moment checks |
 | Four taps reach at most 188/247 at delay 79, and need delay 80 at the higher peak | **PROVED in part**. The four-tap constructions and their sufficiency are checked, including 188/247. Necessity is open in Lean |
-| Seven taps need 40,002 delays | **NOT covered**. Only sufficiency of 40,002 is |
+| Seven taps need 40,002 delays | **PROVED in part**. Sufficiency at 40,002 and failure of the norm test for rational filters through 40,001 are proved. The trajectory exclusion remains open |
 | Five taps for every L ≥ 79, the width of the peak interval, the order L⁻³ of the gain | **PROVED in part**. The explicit five-tap safety, moments and two strict window inequalities relative to the paper’s formulas are checked. The optimality of the four-tap benchmark and the asymptotic upper bound are outside Lean |
 | Remaining parts of Theorem 1, the asymptotic results for fixed order, savings near full scale | **NOT covered** |
 | Proposition 3, the test for a given filter | **NOT covered** |
@@ -28,7 +28,7 @@ The unchanged paper’s finite certificate includes the polynomial calculations 
 
     2 − M_L + 1/(4a³) < A′ < 2 − M_(L+1)
 
-where M here denotes the explicit cubic value (M/B in the code). `Design.benchmark` proves four-tap sufficiency at 2 − M, and `Design.endpoints` applies the two filters at the lower endpoint and at A′ respectively. The raw moment identities are checked directly on the feedback. `Design.cubicGrid` verifies the displayed dual cubic on every grid point. `Design.minimumNorm` proves the matching norm lower bound for lists of rational taps with those moments at lags 1 to L. The proof does not derive the polynomial zero multiplicity, general linear programming duality, or the reachability argument excluding all four-tap competitors. The seven-tap necessity proof is also outside Lean. No asymptotic or optimality claim follows from these verified constructions alone.
+where M here denotes the explicit cubic value (M/B in the code). `Design.benchmark` proves four-tap sufficiency at 2 − M, and `Design.endpoints` applies the two filters at the lower endpoint and at A′ respectively. The raw moment identities are checked directly on the feedback. `Design.cubicGrid` verifies the displayed dual cubic on every grid point. `Design.minimumNorm` proves the matching norm lower bound for lists of rational taps with those moments at lags 1 to L. Taylor derives the polynomial zero multiplicity from moments. General linear programming duality and the reachability argument excluding all four-tap competitors remain outside Lean. The seven-tap necessity proof is also outside Lean. No asymptotic or optimality claim follows from these verified constructions alone.
 
 ## Rebuilding and trust
 
